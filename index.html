@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17120f">
+    <title>Toronto Burguer</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rye&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mustard: #d6a62b;
+            --red: #9d3529;
+            --ink: #17120f;
+            --cream: #f4ead7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--cream);
+            background: var(--ink);
+            font-family: "Bebas Neue", Impact, sans-serif;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                linear-gradient(90deg, rgba(12, 9, 7, 0.92) 0%, rgba(12, 9, 7, 0.72) 38%, rgba(12, 9, 7, 0.12) 70%),
+                linear-gradient(0deg, rgba(12, 9, 7, 0.72) 0%, transparent 35%),
+                url("midias/imagem inicial.png") center right / cover no-repeat;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 70% 48%, transparent 10%, rgba(0, 0, 0, 0.22) 72%);
+        }
+
+        .topbar {
+            width: min(1420px, calc(100% - 96px));
+            height: 112px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(244, 234, 215, 0.16);
+        }
+
+        .brand {
+            color: var(--mustard);
+            font-family: "Rye", Georgia, serif;
+            font-size: clamp(28px, 2.7vw, 44px);
+            line-height: 0.9;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-shadow: 2px 3px 0 rgba(68, 29, 18, 0.55);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(20px, 3vw, 48px);
+        }
+
+        .nav a {
+            color: var(--cream);
+            font-size: 17px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 180ms ease;
+        }
+
+        .nav a:hover {
+            color: var(--mustard);
+        }
+
+        .nav .order {
+            padding: 14px 22px;
+            color: var(--ink);
+            background: var(--mustard);
+            border: 1px solid var(--mustard);
+        }
+
+        .nav .order:hover {
+            color: var(--cream);
+            background: transparent;
+        }
+
+        .hero-content {
+            width: min(1420px, calc(100% - 96px));
+            margin: 0 auto;
+            min-height: calc(100vh - 112px);
+            display: flex;
+            align-items: center;
+            padding: 68px 0 90px;
+        }
+
+        .copy {
+            width: min(610px, 48%);
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 18px;
+            color: var(--mustard);
+            font-size: 18px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 46px;
+            height: 3px;
+            background: var(--mustard);
+        }
+
+        h1 {
+            max-width: 600px;
+            margin: 0;
+            color: var(--cream);
+            font-family: "Bebas Neue", Impact, sans-serif;
+            font-size: clamp(78px, 8.2vw, 130px);
+            font-weight: 400;
+            line-height: 0.78;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            display: block;
+            color: var(--mustard);
+        }
+
+        .description {
+            max-width: 500px;
+            margin: 28px 0 34px;
+            color: rgba(244, 234, 215, 0.82);
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .button {
+            min-width: 178px;
+            height: 58px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            background: var(--mustard);
+            border: 1px solid var(--mustard);
+            font-size: 19px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: 180ms ease;
+        }
+
+        .button:hover {
+            color: var(--cream);
+            background: var(--red);
+            border-color: var(--red);
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            color: var(--cream);
+            background: transparent;
+            border-color: rgba(244, 234, 215, 0.55);
+        }
+
+        .about {
+            padding: clamp(72px, 9vw, 130px) 0;
+            background: #211914;
+        }
+
+        .about-layout {
+            width: min(1240px, calc(100% - 96px));
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            align-items: stretch;
+            gap: clamp(36px, 7vw, 100px);
+        }
+
+        .about-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px 0;
+        }
+
+        .about-copy h2 {
+            margin: 0;
+            color: var(--cream);
+            font-size: clamp(54px, 6vw, 82px);
+            font-weight: 400;
+            line-height: 0.9;
+            text-transform: uppercase;
+        }
+
+        .about-copy h2 span {
+            display: block;
+            color: var(--mustard);
+        }
+
+        .about-copy p:not(.eyebrow) {
+            max-width: 520px;
+            margin: 25px 0 32px;
+            color: rgba(244, 234, 215, 0.78);
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .about-wide-photo,
+        .about-tall-photo {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+            border: 1px solid rgba(214, 166, 43, 0.4);
+        }
+
+        .about-wide-photo {
+            height: clamp(150px, 19vw, 230px);
+            margin-top: auto;
+            object-position: 70% 55%;
+        }
+
+        .about-tall-photo {
+            min-height: 560px;
+            height: 100%;
+            max-height: 700px;
+            object-position: 72% center;
+        }
+
+        .menu-section {
+            padding: clamp(76px, 9vw, 130px) 0;
+            background: var(--ink);
+        }
+
+        .section-shell {
+            width: min(1240px, calc(100% - 96px));
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            max-width: 720px;
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2,
+        .faq-heading h2,
+        .social-copy h2 {
+            margin: 0;
+            color: var(--cream);
+            font-size: clamp(56px, 7vw, 92px);
+            font-weight: 400;
+            line-height: 0.88;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 span,
+        .faq-heading h2 span,
+        .social-copy h2 span {
+            color: var(--mustard);
+        }
+
+        .section-heading > p:not(.eyebrow),
+        .faq-heading > p:not(.eyebrow) {
+            max-width: 580px;
+            margin: 22px 0 0;
+            color: rgba(244, 234, 215, 0.75);
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .menu-collage {
+            display: block;
+            width: 100%;
+            height: clamp(190px, 27vw, 330px);
+            margin-bottom: 44px;
+            object-fit: cover;
+            object-position: center 38%;
+            border: 1px solid rgba(214, 166, 43, 0.42);
+        }
+
+        .menu-subtitle {
+            margin: 0 0 18px;
+            color: var(--mustard);
+            font-size: 30px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .menu-item {
+            min-height: 135px;
+            padding: 22px 24px;
+            background: #211914;
+            border: 1px solid rgba(244, 234, 215, 0.12);
+            transition: border-color 180ms ease, transform 180ms ease;
+        }
+
+        .menu-item:hover {
+            border-color: var(--mustard);
+            transform: translateY(-3px);
+        }
+
+        .menu-item-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .menu-item h4 {
+            margin: 0;
+            color: var(--cream);
+            font-size: 25px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .menu-price {
+            flex-shrink: 0;
+            color: var(--mustard);
+            font-size: 23px;
+        }
+
+        .menu-item p {
+            margin: 11px 0 0;
+            color: rgba(244, 234, 215, 0.72);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .menu-note {
+            margin: 26px 0 0;
+            color: rgba(244, 234, 215, 0.5);
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .faq-section {
+            padding: clamp(76px, 9vw, 120px) 0;
+            background: #211914;
+        }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: clamp(38px, 8vw, 110px);
+        }
+
+        .faq-heading h2 {
+            max-width: 450px;
+        }
+
+        .faq-list {
+            border-top: 1px solid rgba(244, 234, 215, 0.2);
+        }
+
+        .faq-list details {
+            border-bottom: 1px solid rgba(244, 234, 215, 0.2);
+        }
+
+        .faq-list summary {
+            position: relative;
+            padding: 22px 42px 22px 0;
+            color: var(--cream);
+            cursor: pointer;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            list-style: none;
+        }
+
+        .faq-list summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-list summary::after {
+            content: "+";
+            position: absolute;
+            top: 50%;
+            right: 4px;
+            color: var(--mustard);
+            font-family: Arial, sans-serif;
+            font-size: 26px;
+            transform: translateY(-50%);
+        }
+
+        .faq-list details[open] summary::after {
+            content: "−";
+        }
+
+        .faq-list details p {
+            max-width: 620px;
+            margin: -4px 0 22px;
+            color: rgba(244, 234, 215, 0.72);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .social-section {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(76px, 10vw, 140px) 0;
+            background: var(--red);
+            isolation: isolate;
+        }
+
+        .social-section::before,
+        .social-section::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(244, 234, 215, 0.2);
+            border-radius: 50%;
+            animation: social-orbit 18s linear infinite;
+        }
+
+        .social-section::before {
+            top: -210px;
+            right: -80px;
+        }
+
+        .social-section::after {
+            bottom: -240px;
+            left: -100px;
+            width: 420px;
+            height: 420px;
+            animation-direction: reverse;
+        }
+
+        .social-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+
+        .social-copy {
+            max-width: 650px;
+        }
+
+        .social-copy .eyebrow {
+            color: var(--cream);
+        }
+
+        .social-copy .eyebrow::before {
+            background: var(--mustard);
+        }
+
+        .social-copy h2 span {
+            color: var(--mustard);
+        }
+
+        .social-copy > p:not(.eyebrow) {
+            max-width: 500px;
+            margin: 22px 0 0;
+            color: rgba(255, 246, 232, 0.84);
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: grid;
+            min-width: min(100%, 300px);
+            gap: 12px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 22px;
+            color: var(--cream);
+            background: rgba(23, 18, 15, 0.24);
+            border: 1px solid rgba(244, 234, 215, 0.5);
+            font-size: 23px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-transform: uppercase;
+            animation: social-rise 650ms both;
+            transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+        }
+
+        .social-link:nth-child(2) {
+            animation-delay: 120ms;
+        }
+
+        .social-link:hover {
+            color: var(--ink);
+            background: var(--mustard);
+            border-color: var(--mustard);
+            transform: translateX(5px);
+        }
+
+        .social-link span:last-child {
+            font-family: Arial, sans-serif;
+            font-size: 22px;
+        }
+
+        .site-footer {
+            padding: 20px;
+            color: rgba(244, 234, 215, 0.52);
+            background: var(--ink);
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @keyframes social-rise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes social-orbit {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .topbar,
+            .hero-content {
+                width: min(100% - 40px, 760px);
+            }
+
+            .topbar {
+                height: 90px;
+            }
+
+            .nav a:not(.order) {
+                display: none;
+            }
+
+            .hero {
+                min-height: 820px;
+                background:
+                    linear-gradient(90deg, rgba(12, 9, 7, 0.82), rgba(12, 9, 7, 0.16)),
+                    linear-gradient(0deg, rgba(12, 9, 7, 0.96) 0%, transparent 58%),
+                    url("midias/imagem inicial.png") 62% center / cover no-repeat;
+            }
+
+            .hero-content {
+                min-height: calc(820px - 90px);
+                align-items: flex-end;
+                padding-bottom: 70px;
+            }
+
+            .copy {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: clamp(68px, 19vw, 100px);
+            }
+
+            .about-layout {
+                width: min(100% - 40px, 760px);
+                grid-template-columns: 1fr;
+                gap: 34px;
+            }
+
+            .about-copy {
+                padding: 0;
+            }
+
+            .about-wide-photo {
+                height: 200px;
+            }
+
+            .about-tall-photo {
+                min-height: 0;
+                height: min(115vw, 620px);
+                max-height: none;
+                object-position: 70% center;
+            }
+
+            .section-shell {
+                width: min(100% - 40px, 760px);
+            }
+
+            .faq-layout {
+                grid-template-columns: 1fr;
+                gap: 34px;
+            }
+
+            .social-layout {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 34px;
+            }
+
+            .social-links {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .topbar,
+            .hero-content {
+                width: calc(100% - 32px);
+            }
+
+            .brand {
+                max-width: 220px;
+                font-size: 25px;
+            }
+
+            .nav .order {
+                min-width: 92px;
+                padding: 12px 10px;
+                font-size: 15px;
+                text-align: center;
+            }
+
+            .hero {
+                min-height: 760px;
+            }
+
+            .hero-content {
+                min-height: 670px;
+                padding-bottom: 48px;
+            }
+
+            .eyebrow {
+                font-size: 14px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: clamp(58px, 18vw, 82px);
+            }
+
+            .description {
+                max-width: 380px;
+                margin: 22px 0 26px;
+                font-size: 15px;
+            }
+
+            .actions {
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .button {
+                min-width: 0;
+                width: 50%;
+                height: 54px;
+                font-size: 16px;
+            }
+
+            .about-layout {
+                width: calc(100% - 32px);
+                gap: 26px;
+            }
+
+            .about {
+                padding: 72px 0;
+            }
+
+            .about-copy h2 {
+                font-size: 58px;
+            }
+
+            .about-copy p:not(.eyebrow) {
+                margin: 20px 0 26px;
+                font-size: 15px;
+            }
+
+            .about-wide-photo {
+                height: 160px;
+            }
+
+            .section-shell {
+                width: calc(100% - 32px);
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .menu-item {
+                padding: 18px;
+            }
+
+            .menu-item h4 {
+                font-size: 22px;
+            }
+
+            .menu-price {
+                font-size: 21px;
+            }
+
+            .menu-collage {
+                height: 175px;
+                margin-bottom: 34px;
+            }
+
+            .section-heading h2,
+            .faq-heading h2,
+            .social-copy h2 {
+                font-size: 58px;
+            }
+
+            .faq-list summary {
+                font-size: 21px;
+            }
+
+            .social-links {
+                min-width: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero" id="inicio">
+        <div class="topbar">
+            <a class="brand" href="#inicio" aria-label="Toronto Burguer - início">Toronto<br>Burguer</a>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#sobre">Sobre nós</a>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#faq">FAQ</a>
+                <a class="order" href="https://wa.me/?text=Oi%2C%20Toronto%20Burguer!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer">Peça agora</a>
+            </nav>
+        </div>
+
+        <div class="hero-content">
+            <div class="copy">
+                <p class="eyebrow">Hambúrguer artesanal</p>
+                <h1>Fome de<span>verdade.</span></h1>
+                <p class="description">
+                    Carne suculenta, ingredientes frescos e sabores que chegam chegando.
+                    Prepare-se para o seu novo hambúrguer favorito.
+                </p>
+                <div class="actions">
+                    <a class="button" href="#sobre">Nossa história</a>
+                    <a class="button button-outline" href="https://wa.me/?text=Oi%2C%20Toronto%20Burguer!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer">Fazer pedido</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="about" id="sobre" aria-labelledby="about-title">
+            <div class="about-layout">
+                <div class="about-copy">
+                    <p class="eyebrow">Muito prazer</p>
+                    <h2 id="about-title">Feito para <span>matar a fome.</span></h2>
+                    <p>
+                        No Toronto Burguer, cada hambúrguer é preparado para transformar
+                        a sua fome em um momento especial. Ingredientes caprichados,
+                        combinações cheias de sabor e aquele cuidado que faz você querer
+                        voltar para mais.
+                    </p>
+                    <img
+                        class="about-wide-photo"
+                        src="midias/foto horizontal.png"
+                        alt="Hambúrgueres artesanais em uma composição horizontal"
+                        loading="lazy"
+                    >
+                </div>
+                <img
+                    class="about-tall-photo"
+                    src="midias/foto substitutiva.png"
+                    alt="Detalhe de um hambúrguer artesanal com queijo, bacon e vegetais"
+                    loading="lazy"
+                >
+            </div>
+        </section>
+
+        <section class="menu-section" id="cardapio" aria-labelledby="menu-title">
+            <div class="section-shell">
+                <div class="section-heading">
+                    <p class="eyebrow">Feito na brasa, feito pra você</p>
+                    <h2 id="menu-title">Escolha seu <span>favorito.</span></h2>
+                    <p>
+                        Receitas generosas, combinações diferentes e aquele capricho
+                        que transforma qualquer fome em ocasião.
+                    </p>
+                </div>
+
+                <img
+                    class="menu-collage"
+                    src="midias/Colagem%20Explosiva%20de%20Hamb%C3%BArgueres%20Gourmet.png"
+                    alt="Colagem de hambúrgueres e ingredientes frescos"
+                    loading="lazy"
+                >
+
+                <h3 class="menu-subtitle">Hambúrgueres</h3>
+                <div class="menu-grid">
+                    <article class="menu-item">
+                        <div class="menu-item-top">
+                            <h4>Toronto Maple</h4>
+                            <span class="menu-price">R$ 34,90</span>
+                        </div>
+                        <p>Blend bovino, cheddar, bacon crocante, cebola caramelizada e molho maple da casa.</p>
+                    </article>
+                    <article class="menu-item">
+                        <div class="menu-item-top">
+                            <h4>Duplo Yukon</h4>
+                            <span class="menu-price">R$ 39,90</span>
+                        </div>
+                        <p>Dois blends bovinos, queijo prato duplo, picles, molho defumado e pão tostado.</p>
+                    </article>
+                    <article class="menu-item">
+                        <div class="menu-item-top">
+                            <h4>Fogo do Norte</h4>
+                            <span class="menu-price">R$ 36,90</span>
+                        </div>
+                        <p>Blend bovino, queijo pepper jack, jalapeño, maionese picante e folhas frescas.</p>
+                    </article>
+                    <article class="menu-item">
+                        <div class="menu-item-top">
+                            <h4>Floresta Canadense</h4>
+                            <span class="menu-price">R$ 37,90</span>
+                        </div>
+                        <p>Blend bovino, queijo suíço, cogumelos salteados, cebola roxa e molho de alho.</p>
+                    </article>
+                </div>
+
+                <h3 class="menu-subtitle">Combos</h3>
+                <div class="menu-grid">
+                    <article class="menu-item">
+                        <div class="menu-item-top">
+                            <h4>Combo Lenhador</h4>
+                            <span class="menu-price">R$ 49,90</span>
+                        </div>
+                        <p>Toronto Maple, batata frita individual e bebida lata.</p>
+                    </article>
+                    <article class="menu-item">
+                        <div class="menu-item-top">
+                            <h4>Combo Dupla Toronto</h4>
+                            <span class="menu-price">R$ 89,90</span>
+                        </div>
+                        <p>Dois hambúrgueres clássicos, duas batatas individuais e duas bebidas lata.</p>
+                    </article>
+                </div>
+                <p class="menu-note">Sugestões de cardápio e preços ilustrativos. Confirme e ajuste antes de publicar como valores oficiais.</p>
+                <a class="button" href="https://wa.me/?text=Oi%2C%20Toronto%20Burguer!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="section-shell faq-layout">
+                <div class="faq-heading">
+                    <p class="eyebrow">Dúvidas frequentes</p>
+                    <h2 id="faq-title">Tudo no <span>ponto.</span></h2>
+                    <p>Algumas respostas para deixar seu próximo pedido mais fácil.</p>
+                </div>
+                <div class="faq-list">
+                    <details>
+                        <summary>Como faço um pedido?</summary>
+                        <p>Use um dos botões de pedido para abrir o WhatsApp com uma mensagem pronta. O link ainda não está associado a um número específico da lanchonete.</p>
+                    </details>
+                    <details>
+                        <summary>O que vem nos combos?</summary>
+                        <p>Cada combo tem seus itens descritos no cardápio. Confira a descrição e confirme disponibilidade antes de finalizar o pedido.</p>
+                    </details>
+                    <details>
+                        <summary>Posso personalizar meu hambúrguer?</summary>
+                        <p>Consulte as opções disponíveis no momento do pedido; adicionais e substituições podem variar de acordo com o lanche.</p>
+                    </details>
+                    <details>
+                        <summary>Os preços já são os oficiais?</summary>
+                        <p>Não. Os nomes, receitas e valores desta página são sugestões iniciais e devem ser ajustados pela Toronto Burguer antes da publicação.</p>
+                    </details>
+                    <details>
+                        <summary>Vocês fazem entrega?</summary>
+                        <p>Consulte diretamente a lanchonete para confirmar atendimento, taxa e disponibilidade de entrega na sua região.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="social-section" id="redes" aria-labelledby="social-title">
+            <div class="section-shell social-layout">
+                <div class="social-copy">
+                    <p class="eyebrow">Acompanhe a fome</p>
+                    <h2 id="social-title">Vem pro <span>nosso lado.</span></h2>
+                    <p>
+                        Novidades, bastidores e aquele close que dá água na boca.
+                        Siga a Toronto Burguer nas redes.
+                    </p>
+                </div>
+                <div class="social-links" aria-label="Redes sociais">
+                    <a class="social-link" href="https://www.instagram.com/torontohamburguer/" target="_blank" rel="noopener noreferrer">
+                        <span>Instagram</span><span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="social-link" href="https://www.tiktok.com/@torontohamburguer" target="_blank" rel="noopener noreferrer">
+                        <span>TikTok</span><span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">© Toronto Burguer — desde 2026. Todos os direitos reservados.</footer>
+</body>
+</html>
